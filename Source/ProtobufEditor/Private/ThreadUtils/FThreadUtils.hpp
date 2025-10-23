@@ -19,11 +19,11 @@ namespace EThreadStatus
 	};
 
 }
-class FThread : public FRunnable
+class FProtobufThread : public FRunnable
 {
 public:
 	using FCallback = TFunction<void()>;
-	explicit FThread(const TCHAR *InThreadName, const FCallback& InRunFunc)
+	explicit FProtobufThread(const TCHAR *InThreadName, const FCallback& InRunFunc)
 		:mThreadName(InThreadName),mRunFunc(InRunFunc),mThreadStatus(EThreadStatus::InActive)
 	{}
 
@@ -75,7 +75,7 @@ protected:
 	volatile EThreadStatus::Type mThreadStatus;
 
 private:
-	FThread(const FThread&) = delete;
-	FThread& operator=(const FThread&) = delete;
+	FProtobufThread(const FProtobufThread&) = delete;
+	FProtobufThread& operator=(const FProtobufThread&) = delete;
 
 };

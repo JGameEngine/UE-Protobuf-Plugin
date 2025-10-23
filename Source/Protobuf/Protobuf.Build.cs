@@ -79,15 +79,26 @@ public class Protobuf : ModuleRules
             bUseRTTI = false;
             PublicDefinitions.Add("GOOGLE_PROTOBUF_NO_RTTI=1");
         }
-        if(Target.Platform != UnrealTargetPlatform.Win32 && Target.Platform != UnrealTargetPlatform.Win64)
+        if(Target.Platform != UnrealTargetPlatform.Win64)
         {
             PublicDefinitions.Add("HAVE_PTHREAD");
         }
 
         PublicDefinitions.Add("_CRT_SECURE_NO_WARNINGS");
 
-        bEnableShadowVariableWarnings = false;
-        bEnableUndefinedIdentifierWarnings = false;
+        // 禁用 C4702 警告（无法访问的代码）
         bEnableExceptions = true;
+        if (Target.Platform == UnrealTargetPlatform.Win64)
+        {
+            PublicDefinitions.Add("_SILENCE_CXX17_ITERATOR_BASE_CLASS_DEPRECATION_WARNING");
+            // 添加编译器标志来禁用特定警告
+            PrivateDefinitions.Add("_CRT_SECURE_NO_WARNINGS");
+        }
+
+        // 使用新的 UE5.6 API 来设置警告级别
+        CppCompileWarningSettings.ShadowVariableWarningLevel = WarningLevel.Off;
+        CppCompileWarningSettings.UndefinedIdentifierWarningLevel = WarningLevel.Off;
+
+
     }
 }
